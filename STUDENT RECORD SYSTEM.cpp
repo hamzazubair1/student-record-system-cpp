@@ -1,185 +1,168 @@
 #include <iostream>
 #include <string>
 using namespace std;
+
 int main() {
-    double roll_no[50], class_num[50], admission_year[50];
-    string name[50], course[50], mobile_no[50];
-    int total = 0;
-    int value;
-    cout << "---STUDENT RECORD SYSTEM---" << endl;
+    string roll_no[50], name[50], course[50], mobile_no[50], class_name[50];
+    int admission_year[50];
+    int total = 0, value;
+
+    cout << "--- STUDENT RECORD SYSTEM ---" << endl;
+
     while (true) {
-        cout << "Press 1 to Enter data" << endl;
-        cout << "Press 2 to Show data" << endl;
-        cout << "Press 3 to Search data" << endl;
-        cout << "Press 4 to Update data" << endl;
-        cout << "Press 5 to Delete data" << endl;
-        cout << "Press 6 to Quit" << endl;
+        cout << "\nPress 1 to Enter data";
+        cout << "\nPress 2 to Show data";
+        cout << "\nPress 3 to Search data";
+        cout << "\nPress 4 to Update data";
+        cout << "\nPress 5 to Delete data";
+        cout << "\nPress 6 to Quit\n";
         cin >> value;
+
         switch (value) {
         case 1: {
             int sc;
-            cout << "How many students do you want to enter?" << endl;
+            cout << "How many students do you want to enter? ";
             cin >> sc;
 
-            if (total == 0) {
-                total = sc;
-            }
-            else {
-                total += sc;
-            }
-
-            for (int i = total - sc; i < total; i++) {
-                cout << "\nEnter the Data of student " << i + 1 << endl;
-                cout << "Enter Roll NO: ";
+            for (int i = total; i < total + sc; i++) {
+                cout << "\nEnter Roll No: ";
                 cin >> roll_no[i];
-                cout << "Enter Name: ";
-                cin >> name[i];
+
+                cin.ignore();
+                cout << "Enter Full Name: ";
+                getline(cin, name[i]);
+
                 cout << "Enter Class: ";
-                cin >> class_num[i];
+                getline(cin, class_name[i]);
+
                 cout << "Enter Course: ";
                 cin >> course[i];
-                cout << "Enter Mobile NO: ";
+
+                cout << "Enter Mobile No: ";
                 cin >> mobile_no[i];
+
                 cout << "Enter Admission Year: ";
                 cin >> admission_year[i];
             }
+            total += sc;
             break;
         }
 
-        case 2: {
-            if (total == 0) {
-                cout << "No Data Entered" << endl;
-            }
+        case 2:
+            if (total == 0)
+                cout << "No Data Entered\n";
             else {
                 for (int i = 0; i < total; i++) {
-                    cout << "\nData of Student " << i + 1 << endl;
-                    cout << "Roll NO: " << roll_no[i] << endl;
-                    cout << "Name: " << name[i] << endl;
-                    cout << "Class: " << class_num[i] << endl;
-                    cout << "Course: " << course[i] << endl;
-                    cout << "Mobile NO: " << mobile_no[i] << endl;
-                    cout << "Admission Year: " << admission_year[i] << endl;
+                    cout << "\nRoll No: " << roll_no[i];
+                    cout << "\nName: " << name[i];
+                    cout << "\nClass: " << class_name[i];
+                    cout << "\nCourse: " << course[i];
+                    cout << "\nMobile No: " << mobile_no[i];
+                    cout << "\nAdmission Year: " << admission_year[i] << endl;
                 }
             }
             break;
-        }
 
         case 3: {
-            if (total == 0) {
-                cout << "No Data Entered" << endl;
-            }
+            if (total == 0)
+                cout << "No Data Entered\n";
             else {
-                int rollno;
-                cout << "Enter the Roll NO of the student: ";
-                cin >> rollno;
-
-                int found = 0;
+                string r;
+                cout << "Enter Roll No: ";
+                cin >> r;
+                bool found = false;
                 for (int i = 0; i < total; i++) {
-                    if (roll_no[i] == rollno) {
-                        cout << "\nRoll NO: " << roll_no[i] << endl;
-                        cout << "Name: " << name[i] << endl;
-                        cout << "Class: " << class_num[i] << endl;
-                        cout << "Course: " << course[i] << endl;
-                        cout << "Mobile NO: " << mobile_no[i] << endl;
-                        cout << "Admission Year: " << admission_year[i] << endl;
-                        found = 1;
+                    if (roll_no[i] == r) {
+                        cout << "\nRoll No: " << roll_no[i];
+                        cout << "\nName: " << name[i];
+                        cout << "\nClass: " << class_name[i];
+                        cout << "\nCourse: " << course[i];
+                        cout << "\nMobile No: " << mobile_no[i];
+                        cout << "\nAdmission Year: " << admission_year[i] << endl;
+                        found = true;
                         break;
                     }
                 }
-                if (found == 0) {
-                    cout << "Record not found." << endl;
-                }
+                if (!found)
+                    cout << "Record Not Found\n";
             }
             break;
         }
 
         case 4: {
-            if (total == 0) {
-                cout << "No Data Entered" << endl;
-            }
+            if (total == 0)
+                cout << "No Data Entered\n";
             else {
-                int rollno;
-                cout << "Enter the Roll NO of the student to update: ";
-                cin >> rollno;
-
-                int updated = 0;
+                string r;
+                cout << "Enter Roll No: ";
+                cin >> r;
+                bool updated = false;
                 for (int i = 0; i < total; i++) {
-                    if (roll_no[i] == rollno) {
-                        cout << "\nPrevious Data" << endl;
-                        cout << "Roll NO: " << roll_no[i] << endl;
-                        cout << "Name: " << name[i] << endl;
-                        cout << "Class: " << class_num[i] << endl;
-                        cout << "Course: " << course[i] << endl;
-                        cout << "Mobile NO: " << mobile_no[i] << endl;
-                        cout << "Admission Year: " << admission_year[i] << endl;
-
-                        cout << "\nEnter New Data" << endl;
-                        cout << "Enter Roll NO: ";
+                    if (roll_no[i] == r) {
+                        cout << "Enter New Roll No: ";
                         cin >> roll_no[i];
-                        cout << "Enter Name: ";
-                        cin >> name[i];
+
+                        cin.ignore();
+                        cout << "Enter Full Name: ";
+                        getline(cin, name[i]);
+
                         cout << "Enter Class: ";
-                        cin >> class_num[i];
+                        getline(cin, class_name[i]);
+
                         cout << "Enter Course: ";
                         cin >> course[i];
-                        cout << "Enter Mobile NO: ";
+
+                        cout << "Enter Mobile No: ";
                         cin >> mobile_no[i];
+
                         cout << "Enter Admission Year: ";
                         cin >> admission_year[i];
-                        updated = 1;
+
+                        updated = true;
                         break;
                     }
                 }
-                if (updated == 0) {
-                    cout << "Record not found." << endl;
-                }
+                if (!updated)
+                    cout << "Record Not Found\n";
             }
             break;
         }
-        case 5: {
-            if (total == 0) {
-                cout << "No Data Entered" << endl;
-            }
-            else {
-                int rollno;
-                cout << "Enter the Roll NO of the student to delete: ";
-                cin >> rollno;
 
-                int found = 0;
+        case 5: {
+            if (total == 0)
+                cout << "No Data Entered\n";
+            else {
+                string r;
+                cout << "Enter Roll No: ";
+                cin >> r;
+                bool found = false;
                 for (int i = 0; i < total; i++) {
-                    if (roll_no[i] == rollno) {
-                        found = 1;
+                    if (roll_no[i] == r) {
                         for (int j = i; j < total - 1; j++) {
                             roll_no[j] = roll_no[j + 1];
                             name[j] = name[j + 1];
-                            class_num[j] = class_num[j + 1];
+                            class_name[j] = class_name[j + 1];
                             course[j] = course[j + 1];
                             mobile_no[j] = mobile_no[j + 1];
                             admission_year[j] = admission_year[j + 1];
                         }
                         total--;
-                        cout << "Record deleted successfully." << endl;
+                        found = true;
+                        cout << "Record Deleted\n";
                         break;
                     }
                 }
-                if (found == 0) {
-                    cout << "Record not found." << endl;
-                }
+                if (!found)
+                    cout << "Record Not Found\n";
             }
             break;
         }
-         case 6: {
-            cout << "Exiting the program." << endl;
-            return 0;
-        }
-        default: {
-            cout << "Invalid Input" << endl;
-            break;
-        }
 
+        case 6:
+            return 0;
+
+        default:
+            cout << "Invalid Input\n";
         }
-        cout << endl;
     }
-    system("pause");
-    return 0;
 }
